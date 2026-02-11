@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Bhumi 💛</title>
+  <style>
+    :root{
+      --bg1:#070b18;
+      --bg2:#14081f;
+      --stroke: rgba(255,255,255,0.14);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.72);
+      --shadow: 0 18px 70px rgba(0,0,0,0.55);
+      --radius: 26px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(106,214,255,0.20), transparent 55%),
+        radial-gradient(900px 600px at 85% 15%, rgba(255,123,191,0.18), transparent 60%),
+        radial-gradient(900px 700px at 50% 90%, rgba(255,213,106,0.14), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+    }
+
+    .particle{
+      position:fixed;
+      top:110vh;
+      width:10px; height:10px;
+      border-radius:999px;
+      opacity:0.20;
+      pointer-events:none;
+      animation: floaty linear infinite;
+      filter: blur(0.2px);
+      z-index:0;
+    }
+    @keyframes floaty{
+      from{ transform: translateY(0) translateX(0) scale(0.8); }
+      to{ transform: translateY(-140vh) translateX(var(--drift)) scale(1.25); }
+    }
+
+    .wrap{
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:20px 14px;
+      position:relative;
+      z-index:1;
+    }
+
+    .app{
+      width:min(760px, 100%);
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .topbar{
+      padding:16px 16px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid rgba(255,255,255,0.10);
+      background: rgba(0,0,0,0.10);
+      backdrop-filter: blur(10px);
+    }
+
+    .dots{ display:flex; gap:8px; align-items:center; }
+    .dot{ width:10px; height:10px; border-radius:999px; opacity:0.85; }
+    .dot.r{ background:#ff5f57; }
+    .dot.y{ background:#febc2e; }
+    .dot.g{ background:#28c840; }
+
+    .chip{
+      font-size:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.05);
+      color:rgba(255,255,255,0.82);
+      user-select:none;
+      white-space:nowrap;
+    }
+
+    .stage{
+      padding:18px 16px 18px;
+      display:grid;
+      gap:14px;
+    }
+
+    .card{
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding:18px 16px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .glow{
+      position:absolute;
+      inset:-80px -80px auto auto;
+      width:240px;
+      height:240px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,213,106,0.45), transparent 60%);
+      filter: blur(10px);
+      transform: rotate(14deg);
+      pointer-events:none;
+    }
+
+    .headline{
+      margin:0 0 10px;
+      font-size: clamp(22px, 3.6vw, 40px);
+      line-height:1.06;
+      letter-spacing:-0.5px;
+    }
+    .sub{
+      margin:0 0 12px;
+      color: var(--muted);
+      line-height:1.65;
+      font-size:14.5px;
+      max-width: 65ch;
+    }
+
+    .reveal{
+      margin-top:10px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    button{
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      font-family:inherit;
+      border-radius:18px;
+      padding:12px 14px;
+      font-weight:800;
+      letter-spacing:0.2px;
+      transition: transform .12s ease, filter .12s ease, background .2s ease;
+      user-select:none;
+    }
+    button:active{ transform: scale(0.98); }
+
+    .primary{
+      background: linear-gradient(135deg, rgba(255,213,106,0.95), rgba(255,123,191,0.85));
+      color:#1b1020;
+      box-shadow: 0 14px 40px rgba(255, 183, 120, 0.16);
+    }
+
+    .progress{
+      height:10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.14);
+      overflow:hidden;
+      flex:1 1 auto;
+      min-width: 160px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(106,214,255,0.9), rgba(255,213,106,0.95), rgba(255,123,191,0.9));
+      transition: width .5s ease;
+    }
+
+    .stepTag{
+      font-size:12px;
+      color: rgba(255,255,255,0.65);
+      white-space:nowrap;
+    }
+
+    .type{
+      white-space:pre-wrap;
+      line-height:1.75;
+      font-size:15px;
+      color: rgba(255,255,255,0.90);
+    }
+    .cursor{
+      display:inline-block;
+      width:10px;
+      height:18px;
+      border-radius:6px;
+      background: rgba(255,255,255,0.75);
+      margin-left:6px;
+      transform: translateY(3px);
+      animation: blink 1s infinite;
+    }
+    @keyframes blink{ 50%{ opacity:0.1; } }
+
+    .heart{
+      position:fixed;
+      top:-20px;
+      font-size:18px;
+      opacity:0.9;
+      pointer-events:none;
+      z-index:60;
+      animation: fall 1.8s ease-in forwards;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));
+    }
+    @keyframes fall{
+      0%{ transform: translateY(-10px) rotate(0deg) scale(0.9); opacity:0; }
+      12%{ opacity:1; }
+      100%{ transform: translateY(110vh) rotate(260deg) scale(1.1); opacity:0; }
+    }
+
+    .final{
+      display:none;
+      text-align:center;
+      padding:22px 14px 16px;
+    }
+    .final.open{ display:block; }
+
+    .ring{
+      width:88px;
+      height:88px;
+      border-radius:999px;
+      margin: 2px auto 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,213,106,0.35), transparent 55%),
+        radial-gradient(circle at 70% 65%, rgba(255,123,191,0.22), transparent 55%),
+        rgba(255,255,255,0.04);
+      box-shadow: 0 22px 70px rgba(0,0,0,0.55);
+      position:relative;
+      overflow:hidden;
+    }
+    .ring:after{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background: conic-gradient(from 180deg, rgba(255,213,106,0.0), rgba(255,213,106,0.65), rgba(255,123,191,0.55), rgba(106,214,255,0.55), rgba(255,213,106,0.0));
+      animation: spin 3.8s linear infinite;
+      filter: blur(8px);
+      opacity:0.7;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    .final h2{
+      margin:0 0 8px;
+      font-size: 22px;
+      letter-spacing:-0.3px;
+    }
+    .final p{
+      margin:0 auto 12px;
+      max-width: 58ch;
+      color: rgba(255,255,255,0.78);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .footer{
+      padding:14px 16px 16px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,0.55);
+      font-size:12px;
+    }
+
+    .hidden{ display:none; }
+  </style>
+</head>
+<body>
+
+  <div class="particle" style="left:10%; --drift: -40px; animation-duration: 10s; background: rgba(255,213,106,0.8);"></div>
+  <div class="particle" style="left:22%; --drift: 60px; animation-duration: 12s; width:8px; height:8px; background: rgba(106,214,255,0.8);"></div>
+  <div class="particle" style="left:36%; --drift: -80px; animation-duration: 14s; width:12px; height:12px; background: rgba(255,123,191,0.75);"></div>
+  <div class="particle" style="left:55%; --drift: 90px; animation-duration: 11s; width:7px; height:7px; background: rgba(123,255,184,0.75);"></div>
+  <div class="particle" style="left:70%; --drift: -60px; animation-duration: 15s; width:10px; height:10px; background: rgba(255,255,255,0.55);"></div>
+  <div class="particle" style="left:84%; --drift: 40px; animation-duration: 13s; width:9px; height:9px; background: rgba(255,213,106,0.65);"></div>
+
+  <div class="wrap">
+    <main class="app">
+      <div class="topbar">
+        <div class="dots" aria-hidden="true">
+          <div class="dot r"></div>
+          <div class="dot y"></div>
+          <div class="dot g"></div>
+        </div>
+        <div class="chip">I’m Sorry 💛</div>
+        <div class="chip" id="dateChip">11 Feb</div>
+      </div>
+
+      <section class="stage">
+        <div class="card">
+          <div class="glow"></div>
+          <h1 class="headline" id="headline">Bhumi… please read this 💛</h1>
+          <p class="sub" id="sub">
+            I made this small apology for you. Please read it till the end.
+          </p>
+
+          <div class="type" id="typeBox"></div>
+
+          <div class="reveal">
+            <button class="primary" id="nextBtn">Tap to Reveal 💌</button>
+            <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+            <div class="stepTag" id="stepTag">Step 1/4</div>
+          </div>
+        </div>
+
+        <div class="card final" id="finalCard">
+          <div class="ring"></div>
+          <h2>Promise sealed 💛</h2>
+          <p>
+            If you’re still angry, it’s okay. If you need time, I’ll wait.
+            I just want you to know — I’m genuinely sorry, and I’ll never repeat the same mistake again.
+          </p>
+          <button class="primary" id="finalHearts">Aww okay 💛</button>
+        </div>
+      </section>
+
+      <div class="footer">
+        <div>— From Pratham 💛</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const girlName = "Bhumi";
+    const signedBy = "Pratham";
+
+    const steps = [
+      {
+        h: `${girlName}… please read this 💛`,
+        s: "I made this small apology for you. Please read it till the end.",
+        t: `${girlName}… I know you got angry today… and I’m really sorry.\nI didn’t mean to pressure you or disturb your mood.\n\nSometimes I ask things suddenly because I care too much.`
+      },
+      {
+        h: `${girlName}, I’m not here to fight 😔`,
+        s: "I just want to fix what I spoiled.",
+        t: `I promise you one thing:\n\nI’ll never force you to answer.\nI’ll never make you uncomfortable.\nI’ll never put you on the spot again.\n\nYour peace matters to me.`
+      },
+      {
+        h: `Here are my promises to you ♾️`,
+        s: "Not for today. For always.",
+        t: `💛 I’ll respect you — always.\n🫶 I’ll listen more than I speak.\n🌙 I’ll stay calm even in arguments.\n🧿 I’ll protect your name & dignity.\n✨ I’ll keep choosing you, every day.`
+      },
+      {
+        h: `One last thing…`,
+        s: "This is the most honest part.",
+        t: `I don’t need an answer right now.\n\nJust remember:\n\nYou’re special to me.\nAnd you’ll always be safe with me.\n\n— ${signedBy} 💛`
+      }
+    ];
+
+    const $ = (id)=>document.getElementById(id);
+
+    let step = 0;
+    let typing = false;
+
+    function makeHearts(count=22){
+      const emojis = ["💛","💖","✨","🫶","🌙","🌻","💌","🧿"];
+      for(let i=0;i<count;i++){
+        const el = document.createElement("div");
+        el.className = "heart";
+        el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = (Math.random()*100) + "vw";
+        el.style.animationDuration = (1.4 + Math.random()*1.4) + "s";
+        el.style.fontSize = (14 + Math.random()*18) + "px";
+        el.style.opacity = (0.6 + Math.random()*0.4);
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(), 2200);
+      }
+    }
+
+    function setProgress(){
+      const pct = ((step) / (steps.length)) * 100;
+      $("bar").style.width = Math.min(100, pct) + "%";
+      $("stepTag").textContent = `Step ${Math.min(step+1, steps.length)}/${steps.length}`;
+    }
+
+    function typeText(text){
+      typing = true;
+      $("typeBox").innerHTML = "";
+      const cursor = document.createElement("span");
+      cursor.className = "cursor";
+
+      let i=0;
+      const speed = 18;
+
+      const timer = setInterval(()=>{
+        i++;
+        $("typeBox").textContent = text.slice(0,i);
+        $("typeBox").appendChild(cursor);
+        if(i >= text.length){
+          clearInterval(timer);
+          typing = false;
+          cursor.remove();
+        }
+      }, speed);
+    }
+
+    function loadStep(i){
+      const st = steps[i];
+      $("headline").textContent = st.h;
+      $("sub").textContent = st.s;
+      typeText(st.t);
+      setProgress();
+      makeHearts(14);
+    }
+
+    function next(){
+      if(typing) return;
+
+      step++;
+      if(step >= steps.length){
+        $("nextBtn").classList.add("hidden");
+        $("stepTag").textContent = "Done 💛";
+        $("bar").style.width = "100%";
+        $("finalCard").classList.add("open");
+        makeHearts(36);
+        return;
+      }
+      loadStep(step);
+      if(step === steps.length - 1){
+        $("nextBtn").textContent = "Finish 💛";
+      }
+    }
+
+    $("nextBtn").addEventListener("click", next);
+    $("finalHearts").addEventListener("click", ()=>makeHearts(46));
+
+    loadStep(0);
+    $("bar").style.width = "0%";
+  </script>
+</body>
+</html>
